@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(userId) { return signedIn() && request.auth.uid == userId; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
+    match /users/{userId} {
+      allow create: if isOwner(userId);
+      allow read, update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId}/reports/{reportId} {
+      allow read, create, update, delete: if isOwner(userId) || isAdmin();
+    }
+
+    match /predictionTemplates/{templateId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /languages/{languageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /analyticsEvents/{eventId} {
+      allow create: if signedIn();
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /adminConfig/{docId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
