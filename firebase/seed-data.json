@@ -1,0 +1,24 @@
+{
+  "predictionTemplates": [
+    {
+      "id": "en_life_path_1",
+      "locale": "en",
+      "category": "lifePath",
+      "number": 1,
+      "title": "Independent initiator",
+      "body": "You are naturally self-directed, ambitious, and suited for leadership. Balance courage with patience and collaborative listening.",
+      "remedies": ["Practice mindful pauses before major decisions", "Use sunrise routines for focus"],
+      "premium": false
+    },
+    {
+      "id": "en_missing_8",
+      "locale": "en",
+      "category": "missingNumber",
+      "number": 8,
+      "title": "Discipline and material structure",
+      "body": "A missing 8 suggests lessons around planning, money boundaries, and long-range accountability.",
+      "remedies": ["Track expenses weekly", "Use structured goals with measurable checkpoints"],
+      "premium": false
+    }
+  ]
+}
